@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RetailX Control Center</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegacion">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>RetailX</strong>
+            <small>Control Center</small>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a href="#lakehouse">Lakehouse</a>
+          <a href="#streaming">Real-Time</a>
+          <a href="#evidencias">Evidencias</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Data Lakehouse y Real-Time</p>
+            <h1>Torre de Control Inteligente</h1>
+          </div>
+          <div class="status-pill">
+            <span></span>
+            Pipeline validado
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid" aria-label="Indicadores principales"></section>
+
+        <section class="layout-grid" id="lakehouse">
+          <article class="panel panel-wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Lakehouse</p>
+                <h2>Ventas mensuales</h2>
+              </div>
+              <strong id="monthPeak"></strong>
+            </div>
+            <div class="line-chart">
+              <svg id="monthlyLine" viewBox="0 0 900 280" role="img" aria-label="Grafico de ventas mensuales"></svg>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Medallion</p>
+                <h2>Fuentes procesadas</h2>
+              </div>
+            </div>
+            <div class="bar-list" id="sourceBars"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Gold</p>
+                <h2>Ventas por categoria</h2>
+              </div>
+            </div>
+            <div class="bar-list compact" id="categoryBars"></div>
+          </article>
+        </section>
+
+        <section class="layout-grid" id="streaming">
+          <article class="panel panel-wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Kafka + Spark Streaming</p>
+                <h2>KPIs en vivo por ruta</h2>
+              </div>
+              <div class="status-pill live">
+                <span></span>
+                Stream activo
+              </div>
+            </div>
+            <div class="route-board" id="routeBoard"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Pareto</p>
+                <h2>80% del ingreso</h2>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <svg id="paretoDonut" viewBox="0 0 220 220" role="img" aria-label="Grafico Pareto"></svg>
+              <div>
+                <strong id="paretoClients"></strong>
+                <span>clientes concentran el 80% del ingreso</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Streaming</p>
+                <h2>Evento GPS reciente</h2>
+              </div>
+            </div>
+            <div class="event-card" id="eventCard"></div>
+          </article>
+        </section>
+
+        <section class="panel" id="evidencias">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Resultados</p>
+              <h2>Top 10 ventas individuales</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID venta</th>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Producto</th>
+                  <th>Fuente</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="topSalesRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -29,6 +29,14 @@ Para entender visualmente la solucion completa, revisar:
 
 - `docs/DIAGRAMAS_ARQUITECTURA.md`
 
+## Dashboard Visual
+
+Para mostrar la solucion con graficos reales, abrir:
+
+- `dashboard/index.html`
+
+El dashboard usa datos generados desde la carpeta `output/` y presenta KPIs del Lakehouse, ventas por mes, ventas por fuente, Pareto y KPIs de la Torre de Control Real-Time.
+
 ## Estructura
 
 ```text
