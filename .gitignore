@@ -1,0 +1,10 @@
+data/*.csv
+data/raw/*
+delta/*
+output/*
+!data/.gitkeep
+!data/raw/.gitkeep
+!delta/.gitkeep
+!output/.gitkeep
+__pycache__/
+*.pyc
