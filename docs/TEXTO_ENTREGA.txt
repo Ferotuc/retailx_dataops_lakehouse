@@ -4,4 +4,4 @@ Repositorio del proyecto RetailX Data Lakehouse:
 Incluye instrucciones de ejecucion en README.md y evidencias en docs/EVIDENCIAS_EJECUCION.md.
 El pipeline fue probado con Docker, Apache Spark, Delta Lake y 1,000,000 de registros.
 
-El proyecto implementa fuentes CSV, JSON y XML; arquitectura Medallion con capas Bronze, Silver y Gold; consultas gerenciales; y salidas CSV para dashboard en Power BI.
+El proyecto implementa fuentes CSV, JSON y XML; arquitectura Medallion con capas Bronze, Silver y Gold; consultas gerenciales; salidas CSV para dashboard en Power BI; y un modulo Real-Time con Apache Kafka, productor GPS en Python y Spark Streaming para KPIs en vivo.

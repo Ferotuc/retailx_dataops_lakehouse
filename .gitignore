@@ -2,10 +2,14 @@ data/*.csv
 data/raw/*
 delta/*
 output/*
+streaming_control_tower/output/*
+streaming_control_tower/checkpoint/*
 !data/.gitkeep
 !data/raw/.gitkeep
 !delta/.gitkeep
 !output/.gitkeep
+!streaming_control_tower/output/.gitkeep
+!streaming_control_tower/checkpoint/.gitkeep
 __pycache__/
 *.pyc
 *.zip

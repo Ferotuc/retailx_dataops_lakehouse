@@ -8,6 +8,10 @@ El pipeline genera un dataset de **1,000,000 de transacciones** dividido en fuen
 - `JSON`: Web + APIs.
 - `XML`: IoT + GPS.
 
+Tambien incluye un modulo de **Real-Time Analytics** con Apache Kafka y Spark Streaming en:
+
+- `streaming_control_tower/`
+
 ## Objetivo
 
 Construir un Lakehouse completo que permita:
@@ -17,6 +21,7 @@ Construir un Lakehouse completo que permita:
 - Limpiar, tipar, deduplicar y normalizar datos en Silver.
 - Calcular KPIs, agregaciones y preguntas gerenciales en Gold.
 - Exponer salidas CSV para evidencias y consumo desde Power BI.
+- Simular una torre de control en tiempo real con Kafka, productor GPS y Spark Streaming.
 
 ## Estructura
 
@@ -37,7 +42,8 @@ retailx_dataops_lakehouse/
 ├── data/raw/   # fuentes CSV, JSON y XML generadas
 ├── delta/      # tablas Delta Lake Bronze, Silver y Gold
 ├── output/     # CSVs exportados para evidencias/dashboard
-└── docs/       # informe, evidencias y guia de dashboard
+├── docs/       # informe, evidencias y guia de dashboard
+└── streaming_control_tower/ # Kafka + Spark Streaming + KPIs en vivo
 ```
 
 ## Ejecucion
@@ -113,3 +119,18 @@ Cada tabla Gold tambien se exporta a `output/` como CSV.
 - Captura de la ejecucion final con `--rows 1000000`.
 - Carpetas `data/raw`, `delta/` y `output/`.
 - Resultados de `kpis_generales`, `cliente_mayor_compra`, `top_10_ventas` y `pareto_clientes_80`.
+
+## Modulo Real-Time
+
+Para ejecutar la parte de streaming:
+
+```powershell
+cd "C:\Users\USUARIO\Documents\fernando\retailx_dataops_lakehouse\streaming_control_tower"
+docker compose build
+docker compose up -d
+docker compose exec -T kafka kafka-topics --create --if-not-exists --topic gpscamiones --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1
+docker compose exec -T streaming python producer_gps.py --events 20 --interval 1
+docker compose exec -T streaming python streaming_kpis.py --duration 90
+```
+
+Mas detalles en `streaming_control_tower/README.md`.

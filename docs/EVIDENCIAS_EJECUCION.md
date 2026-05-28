@@ -73,3 +73,52 @@ La tabla completa fue generada en:
 - `delta/gold/pareto_clientes_detalle`
 
 Cada tabla tambien tiene una copia CSV en `output/`.
+
+## Evidencias Real-Time
+
+Modulo creado en:
+
+- `streaming_control_tower/`
+
+Componentes implementados:
+
+- Docker Compose con Zookeeper, Kafka y Spark/Python.
+- Topico Kafka: `gpscamiones`.
+- Productor Python: `producer_gps.py`.
+- Consumidor Spark Streaming: `streaming_kpis.py`.
+
+KPIs calculados en tiempo real:
+
+- Camiones activos.
+- Toneladas transportadas.
+- Velocidad promedio.
+- Tiempo de espera promedio.
+- Alertas de retraso.
+- Eficiencia de flota.
+
+Comandos principales:
+
+```powershell
+cd "C:\Users\USUARIO\Documents\fernando\retailx_dataops_lakehouse\streaming_control_tower"
+docker compose build
+docker compose up -d
+docker compose exec -T kafka kafka-topics --create --if-not-exists --topic gpscamiones --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1
+docker compose exec -T streaming python producer_gps.py --events 20 --interval 1
+docker compose exec -T streaming python streaming_kpis.py --duration 90
+```
+
+Prueba realizada:
+
+- Stack Real-Time levantado correctamente con `retailx_zookeeper`, `retailx_kafka` y `retailx_streaming_spark`.
+- Topico `gpscamiones` creado correctamente.
+- Productor envio 25 eventos GPS de prueba.
+- Spark Streaming calculo KPIs por ventana y ruta.
+- Se genero salida en `streaming_control_tower/output/streaming_kpis`.
+
+Ejemplo de KPIs observados:
+
+| ruta | camiones_activos | toneladas_transportadas | velocidad_promedio | alertas_retraso | eficiencia_flota_pct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GT-SUR | 9 | 161.54 | 67.60 | 1 | 88.89 |
+| GT-OCC | 6 | 97.55 | 38.24 | 4 | 33.33 |
+| GT-NORTE | 4 | 66.18 | 59.61 | 1 | 75.00 |
