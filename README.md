@@ -23,6 +23,12 @@ Construir un Lakehouse completo que permita:
 - Exponer salidas CSV para evidencias y consumo desde Power BI.
 - Simular una torre de control en tiempo real con Kafka, productor GPS y Spark Streaming.
 
+## Diagramas
+
+Para entender visualmente la solucion completa, revisar:
+
+- `docs/DIAGRAMAS_ARQUITECTURA.md`
+
 ## Estructura
 
 ```text
